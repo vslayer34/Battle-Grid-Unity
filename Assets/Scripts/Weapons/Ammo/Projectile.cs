@@ -15,6 +15,9 @@ namespace BattleGridUnity.Scripts.Weapons.Ammo
         [SerializeField]
         protected LayerMask _groundLayerMask;
 
+        [field: SerializeField]
+        public AmmoPool ParentAmmoPool { get; set; }
+
 
 
         // Game Loop Methods-----------------------------------------------------------------------

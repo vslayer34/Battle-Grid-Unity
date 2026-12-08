@@ -1,3 +1,4 @@
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.VFX;
 
@@ -22,14 +23,18 @@ namespace BattleGridUnity.Scripts.Weapons.Ammo
 
         // Game Loop Methods-----------------------------------------------------------------------
 
-        private void OnEnable()
+        private async void OnEnable()
         {
+            await Awaitable.NextFrameAsync();
             MoveForward();
+
+            await Awaitable.WaitForSecondsAsync(10.0f);
+            ParentAmmoPool.ReleaseItem(this);
         }
 
         private void OnCollisionEnter(Collision collision)
         {
-            // if (collision.gameObject.layer == _groundLayerMask)
+            // if (collision.gameObject.layer == (int)_groundLayerMask)
             // {
             //     Debug.Log("Ground Hit");
             //     _groundHit.transform.SetParent(null);

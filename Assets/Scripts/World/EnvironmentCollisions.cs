@@ -16,6 +16,7 @@ namespace BattleGridUnity.Scripts.World
 
         private async void OnCollisionEnter(Collision collision)
         {
+            Debug.Log("Ground collision");
             if (collision.gameObject.TryGetComponent<Shell>(out Shell shell))
             {
                 Debug.Log("Shell hit the ground");
@@ -23,7 +24,7 @@ namespace BattleGridUnity.Scripts.World
                 activeEffect.transform.position = collision.contacts[0].point;
                 activeEffect.Play();
 
-                await Awaitable.WaitForSecondsAsync(5.0f);
+                await Awaitable.WaitForSecondsAsync(2.0f);
 
                 _effectsPool.ReleaseItem(activeEffect);
             }

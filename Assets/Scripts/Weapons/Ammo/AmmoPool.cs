@@ -5,6 +5,11 @@ namespace BattleGridUnity.Scripts.Weapons.Ammo
 {
     public class AmmoPool : GeneralObjectPool
     {
+        private Projectile _newProjectile;
+
+
+
+
         // Game Loop Methods---------------------------------------------------------------------------
 
         protected override void Awake()
@@ -16,7 +21,9 @@ namespace BattleGridUnity.Scripts.Weapons.Ammo
 
         public Projectile GetItem()
         {
-            return GameObjectPool.Get().GetComponent<Projectile>();
+            _newProjectile = GameObjectPool.Get().GetComponent<Projectile>();
+            _newProjectile.ParentAmmoPool = this;
+            return _newProjectile;
         }
 
         public void ReleaseItem(Projectile effect)

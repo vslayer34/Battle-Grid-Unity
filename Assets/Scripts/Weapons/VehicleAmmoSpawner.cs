@@ -13,9 +13,6 @@ namespace BattleGridUnity.Scripts.Weapons
         [SerializeField]
         private AmmoPool _ammoPool;
 
-        [SerializeField]
-        private AmmoPool _casingPool;
-
 
         [SerializeField]
         private VehicleWeapon _vehicleWeapon;
@@ -28,9 +25,6 @@ namespace BattleGridUnity.Scripts.Weapons
 
         [SerializeField]
         private Transform _firePoint;
-
-        [SerializeField]
-        private Transform _shellCasingThrowPoint;
 
 
         [SerializeField]
@@ -48,6 +42,16 @@ namespace BattleGridUnity.Scripts.Weapons
 
         [SerializeField]
         private MuzzleEffectsHandler _effects;
+
+
+        [SerializeField, Header("Casings")]
+        private bool _areCasingEjecting;
+
+        [SerializeField]
+        private AmmoPool _casingPool;
+
+        [SerializeField]
+        private Transform _shellCasingThrowPoint;
 
 
 
@@ -108,10 +112,20 @@ namespace BattleGridUnity.Scripts.Weapons
 
             // var shell = Instantiate(_firedAmmo, _firePoint) as Shell;
             var projectile = _ammoPool.GetItem();
-            projectile.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+            // projectile.transform.SetParent(_firePoint);
+            projectile.transform.SetPositionAndRotation(_firePoint.position, _firePoint.rotation);
             projectile.transform.SetParent(null);
             projectile.gameObject.SetActive(true);
 
+
+
+            if (!_areCasingEjecting)
+            {
+                return;
+            }
+
+
+            EjectCasings();
             // Instantiate(_shell, )
 
             // int chance = UnityEngine.Random.Range(0, 5);
@@ -125,6 +139,16 @@ namespace BattleGridUnity.Scripts.Weapons
         public void RecoilVehicle()
         {
             AddRecoilForce(_recoilForce, -transform.forward);
+        }
+
+        private void EjectCasings()
+        {
+            Debug.Log("Eject casings");
+            var casing = _casingPool.GetItem();
+            casing.transform.SetParent(_firePoint);
+            casing.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+            casing.transform.SetParent(null);
+            casing.gameObject.SetActive(true);
         }
     }
 }

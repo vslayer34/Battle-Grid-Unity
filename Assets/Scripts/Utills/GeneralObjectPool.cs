@@ -14,6 +14,9 @@ namespace BattleGridUnity.Scripts.Utils
         [SerializeField]
         protected GameObject _poolObject;
         public ObjectPool<GameObject> GameObjectPool { get; protected set; }
+
+        [SerializeField]
+        protected bool _collicsionCheck = true;
     
     
     
@@ -27,7 +30,7 @@ namespace BattleGridUnity.Scripts.Utils
                 actionOnGet: OnGet,
                 actionOnRelease: OnRelease,
                 actionOnDestroy: OnDestroyItem,
-                collectionCheck: true,      // helps catch double-release mistakes
+                collectionCheck: _collicsionCheck,      // helps catch double-release mistakes
                 defaultCapacity: _poolDefaultSize,
                 maxSize: _poolMaxSize
             );

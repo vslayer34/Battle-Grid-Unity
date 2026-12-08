@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6919865073576812013}
   - component: {fileID: 6980674808752865744}
   - component: {fileID: 9112262523659184810}
+  - component: {fileID: 3367305582044337030}
   m_Layer: 0
   m_Name: 2A42 Shell
   m_TagString: Untagged
@@ -47,11 +48,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7f4787500a1ae5240b026fd4831fab97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleGridUnity.Scripts.Weapons.Ammo.Shell
-  <Stats>k__BackingField: {fileID: 0}
+  <Stats>k__BackingField: {fileID: 11400000, guid: ce60639431f3dbe41980483d857ab086, type: 2}
   <FireSource>k__BackingField: {fileID: 0}
   _groundLayerMask:
     serializedVersion: 2
     m_Bits: 8
+  <ParentAmmoPool>k__BackingField: {fileID: 0}
   _rigidBody: {fileID: 9112262523659184810}
   _projectileSpeed: 1120
   _groundHit: {fileID: 4641736952442744083}
@@ -82,6 +84,29 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!136 &3367305582044337030
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 666445714544540848}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.0225
+  m_Height: 0.1
+  m_Direction: 2
+  m_Center: {x: 0, y: 0, z: 0.048}
 --- !u!1 &1775033604093539392
 GameObject:
   m_ObjectHideFlags: 0
@@ -337,39 +362,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ff4350c6fb77c3940a044e726f79850c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8252929226739881111}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ff4350c6fb77c3940a044e726f79850c, type: 3}
---- !u!1 &7000326915363036135 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ff4350c6fb77c3940a044e726f79850c, type: 3}
-  m_PrefabInstance: {fileID: 7919370954203784886}
-  m_PrefabAsset: {fileID: 0}
---- !u!136 &8252929226739881111
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7000326915363036135}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.0225
-  m_Height: 0.1
-  m_Direction: 2
-  m_Center: {x: 0, y: 0, z: 0.048}
 --- !u!4 &7669059046017696093 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ff4350c6fb77c3940a044e726f79850c, type: 3}
