@@ -1,10 +1,16 @@
 Done:
  - Basic vehicle Movement:
 	Need more balance (faster, stronger brakes, somehow feel really heavy)
+	Add correct gear ratios if possible
+
 	Headlights and taillights
 	
  - Camera:
 	Good for now.
+	Night Vision
+	Thermal Vision
+
+	-> IR if you have the time <-
 	Need Hud
 	 - aim reticle
 	 - remaining ammo
