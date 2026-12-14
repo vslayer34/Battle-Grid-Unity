@@ -28,7 +28,7 @@ namespace BattleGridUnity.Scripts.Weapons.Ammo
             await Awaitable.NextFrameAsync();
             MoveForward();
 
-            await Awaitable.WaitForSecondsAsync(10.0f);
+            await Awaitable.WaitForSecondsAsync(5.0f);
             ParentAmmoPool.ReleaseItem(this);
         }
 
@@ -41,6 +41,12 @@ namespace BattleGridUnity.Scripts.Weapons.Ammo
             //     _groundHit.transform.position = collision.GetContact(0).point;
             //     _groundHit.Play();
             // }
+        }
+
+        private void OnDisable()
+        {
+            _rigidBody.linearVelocity = Vector3.zero;
+            _rigidBody.rotation = Quaternion.identity;
         }
 
         // Member Methods--------------------------------------------------------------------------

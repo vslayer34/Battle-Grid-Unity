@@ -1,0 +1,35 @@
+Done:
+ - Basic vehicle Movement:
+	Need more balance (faster, stronger brakes, somehow feel really heavy)
+	Headlights and taillights
+	
+ - Camera:
+	Good for now.
+	Need Hud
+	 - aim reticle
+	 - remaining ammo
+	 - active ammo
+
+ - Vehicle specs
+	Ammo selector
+	Ammo counter
+	Ammo Refill
+
+ - Ammo:
+	Better movement forward (use rigidbody or not)
+	Bouncing on surfaces
+	Tracer vs normal rounds
+
+ - Audio:
+	Vehicle motor Brake sound
+	Vehicle wheels
+	Gun sound
+	Ricochet and hit sounds
+	Turret and gun sway sound
+
+ - VFX:
+	Vehicle wheels.
+	Muzzle flash
+	hit effects on terrain, other vehicle...etc
+	Vehicle smoke on movement
+	Vehicle's wheels streaks, dust clouds
