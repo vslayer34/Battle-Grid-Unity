@@ -52,5 +52,11 @@ namespace BattleGridUnity.Scripts.Vehicles.Ground
 
         [field: SerializeField]
         public WeaponState SecondaryGun { get; private set; }
+
+        [field: SerializeField]
+        public int MainGunAmmo { get; private set; }
+
+        [field: SerializeField]
+        public int SecondaryGunAmmo { get; private set; }
     }
 }

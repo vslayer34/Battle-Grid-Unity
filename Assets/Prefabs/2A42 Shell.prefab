@@ -56,6 +56,8 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   <ParentAmmoPool>k__BackingField: {fileID: 0}
+  _tracerEffect: {fileID: 7567168333793703958}
+  _tracerPointlight: {fileID: 1388239780177437887}
   _rigidBody: {fileID: 9112262523659184810}
   _projectileSpeed: 1120
   _groundHit: {fileID: 4641736952442744083}
@@ -277,12 +279,12 @@ GameObject:
   - component: {fileID: 1388239780177437887}
   - component: {fileID: 6973559955850659673}
   m_Layer: 0
-  m_Name: Point Light
+  m_Name: Bullet Point Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1539312152578752893
 Transform:
   m_ObjectHideFlags: 0
@@ -517,12 +519,12 @@ GameObject:
   - component: {fileID: 7567168333793703958}
   - component: {fileID: 8703008518364301869}
   m_Layer: 0
-  m_Name: Particle System
+  m_Name: Bullet Tracer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &7654750048807628067
 Transform:
   m_ObjectHideFlags: 0

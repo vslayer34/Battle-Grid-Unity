@@ -21,6 +21,7 @@ namespace BattleGridUnity.Scripts.Weapons.Ammo
 
 
 
+
         // Game Loop Methods-----------------------------------------------------------------------
 
         private async void OnEnable()
@@ -47,6 +48,7 @@ namespace BattleGridUnity.Scripts.Weapons.Ammo
         {
             _rigidBody.linearVelocity = Vector3.zero;
             _rigidBody.rotation = Quaternion.identity;
+            EnableTracerRounds(false);
         }
 
         // Member Methods--------------------------------------------------------------------------

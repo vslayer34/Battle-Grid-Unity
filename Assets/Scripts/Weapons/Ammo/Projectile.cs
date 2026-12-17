@@ -18,9 +18,21 @@ namespace BattleGridUnity.Scripts.Weapons.Ammo
         [field: SerializeField]
         public AmmoPool ParentAmmoPool { get; set; }
 
+        [SerializeField, Header("TracerRounds")]
+        private ParticleSystem _tracerEffect;
+
+        [SerializeField]
+        private Light _tracerPointlight;
+
 
 
         // Game Loop Methods-----------------------------------------------------------------------
+
+        public void EnableTracerRounds(bool active = true)
+        {
+            _tracerEffect.gameObject.SetActive(active);
+            _tracerPointlight.gameObject.SetActive(active);
+        }
 
         // Member Methods--------------------------------------------------------------------------
 

@@ -53,6 +53,8 @@ namespace BattleGridUnity.Scripts.Weapons
         [SerializeField]
         private Transform _shellCasingThrowPoint;
 
+        private int _roundsFired;
+
 
 
 
@@ -116,6 +118,13 @@ namespace BattleGridUnity.Scripts.Weapons
             projectile.transform.SetPositionAndRotation(_firePoint.position, _firePoint.rotation);
             projectile.transform.SetParent(null);
             projectile.gameObject.SetActive(true);
+            _roundsFired++;
+
+            if (_roundsFired % 5 == 0)
+            {
+                Debug.Log($"[Vehicle Ammo Spawner] Rounds Fired: {_roundsFired}");
+                projectile.EnableTracerRounds();
+            }
 
 
 
